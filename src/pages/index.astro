@@ -1,11 +1,89 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Lee automáticamente todos los archivos .md en src/pages/proyectos/
+const projectFiles = import.meta.glob('./proyectos/*.md', { eager: true });
+const proyectos = Object.values(projectFiles) as any[];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Ricardo Victoria · Portafolio">
+  <section id="inicio">
+    <h1>Hola, soy Ricardo Victoria</h1>
+    <p>
+      Estudiante de <strong>Ciencias de la Computación</strong> de la Facultad de Ciencias de la Universidad Nacional Autónoma de México (UNAM), enfocado en <strong>inteligencia artificial</strong>, <strong>ciberseguridad</strong>, <strong>sistemas concurrentes</strong> y <strong>robótica móvil</strong>. Me interesa construir software seguro y eficiente a partir de mis fundamentos en Teoría de la Computación.
+    </p>
+    <p>
+      <a href="https://github.com/RicardoVictoria" target="_blank">GitHub</a>·
+      <a href="https://www.linkedin.com/in/ricardo-victoria-abb734312/" target="_blank">LinkedIn</a> ·
+      <a href="mailto:ricardo.max.vic.mor@gmail.com">ricardo.max.vic.mor@gmail.com</a>
+    </p>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos destacados</h2>
+    <div class="grid">
+      {proyectos.map((proyecto) => (
+        <article class="card">
+          <h3>
+            <a href={proyecto.url}>{proyecto.frontmatter.title}</a>
+          </h3>
+          <p>{proyecto.frontmatter.description}</p>
+          {proyecto.frontmatter.tags && (
+            <div class="tags">
+              {proyecto.frontmatter.tags.map((tag: string) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <h2>Habilidades técnicas</h2>
+    <ul>
+      <li><strong>Stack tecnológico:</strong> Python, C++, Java, Rust, SQL, PostgreSQL, Haskell, R, html, css, LateX, Git, GitHub, PyTorch, TensorFlow, scikit-learn, MatplotLib, pandas, numpy, entre otros.</li>
+      <li><strong>Robótica y Gráficos:</strong> ROS 2, Nav2, SLAM, programación gráfica en GPU (wgpu)</li>
+    </ul>
+  </section>
 </Layout>
+
+<style>
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  .card h3 {
+    margin: 0 0 0.5rem 0;
+  }
+
+  .card p {
+    margin: 0 0 1rem 0;
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+</style>
